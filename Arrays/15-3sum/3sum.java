@@ -1,55 +1,35 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-
-        List<List<Integer>> ans = new ArrayList<>();
-
+        List<List<Integer>> res = new ArrayList<>();
+        int len = nums.length;
         Arrays.sort(nums);
-
-        for (int i = 0; i < nums.length - 2; i++) {
-
-            // Same first number malli use cheyyakunda duplicate skip
-            if (i > 0 && nums[i] == nums[i - 1]) {
+        for(int i = 0;i<len-2;i++){
+            if(i>0 && nums[i] == nums[i-1]){
                 continue;
             }
-
-            int left = i + 1;
-            int right = nums.length - 1;
-
-            while (left < right) {
-
-                int sum = nums[i] + nums[left] + nums[right];
-
-                if (sum == 0) {
-
-                    ans.add(Arrays.asList(
-                        nums[i],
-                        nums[left],
-                        nums[right]
-                    ));
-
+            int left = i+1;
+            int right = len-1;
+            while(left < right){
+            int sum = nums[i]+nums[left]+nums[right];
+            if(sum == 0){
+                res.add(Arrays.asList(nums[i],nums[left],nums[right]));
+                while(left < right && (nums[left ] == nums[left + 1])){
                     left++;
-                    right--;
-
-                    // left duplicates skip
-                    while (left < right &&
-                           nums[left] == nums[left - 1]) {
-                        left++;
-                    }
-
-                    // right duplicates skip
-                    while (left < right &&
-                           nums[right] == nums[right + 1]) {
-                        right--;
-                    }
-
-                } else if (sum < 0) {
-                    left++;
-                } else {
+                }
+                while(left < right && (nums[right] == nums[right-1])){
                     right--;
                 }
+                left++;
+                right--;
+            }
+            else if(sum > 0){
+                right--;
+            }
+            else{
+                left++;
+            }
             }
         }
-
-        return ans;
+        return res;
     }
 }
