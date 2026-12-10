@@ -1,18 +1,13 @@
 class Solution {
     public void moveZeroes(int[] nums) {
-        int n = nums.length;
-        int j = 0;
-        int [] arr = new int[n];
-        for(int i = 0;i<nums.length;i++){
-            if(nums[i] != 0){
-                arr[j++] = nums[i]; 
+        int left = 0;
+        for(int right = 0;right<nums.length;right++){
+            if(nums[right] != 0){
+                int temp = nums[right];
+                nums[right] = nums[left];
+                nums[left] = temp;
+                left++;
             }
-        }
-        while(j<n){
-            arr[j++] = 0;
-        }
-        for(int i = 0;i<n;i++){
-            nums[i] = arr[i];
         }
     }
 }
