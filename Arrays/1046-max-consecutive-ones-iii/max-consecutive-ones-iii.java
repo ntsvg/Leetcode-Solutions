@@ -8,12 +8,11 @@ class Solution {
             if(nums[r]==0){
                 zero_count++;
             }
-            while(zero_count > k){
+            if(zero_count > k){
                 if(nums[l]==0){zero_count--;}
                 l++;
             }
-            max_ans = Math.max(max_ans,r-l+1);
         }
-        return max_ans;
+        return n-l;
     }
 }
